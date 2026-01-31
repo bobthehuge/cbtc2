@@ -1,0 +1,11 @@
+Checks: "-*,readability-function-size,misc-include-cleaner"
+WarningsAsErrors: "*"
+CheckOptions:
+    - key: readability-function-size.StatementThreshold
+      value: 40
+    - key: misc-include-cleaner.MissingIncludes
+      value: true
+    - key: misc-include-cleaner.UnusedIncludes
+      value: true
+    - key: misc-include-cleaner.DeduplicateFindings
+      value: true
