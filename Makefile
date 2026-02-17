@@ -4,14 +4,16 @@ CFLAGS = -std=c99 -pedantic -Werror -Wall -Wextra -Wvla
 LDFLAGS =
 DBG = gdb
 
-SRCS = main.c m_err.c
-OBJS = ${SRCS:.c=.o}
+UTILS = utils/m_err.c utils/hmap.c utils/xmalloc.c utils/array.c utils/io_backend.c
+SRCS = main.c
+
+OBJS = ${SRCS:.c=.o} ${UTILS:.c=.o}
 BIN = cbtc
 
 all: $(BIN)
 
 $(BIN): $(OBJS)
-	$(CC) -o $(BIN) $(SRCS) $(LDFLAGS)
+	$(CC) -o $(BIN) $(OBJS) $(LDFLAGS)
 
 $(OBJS): $(SRCS)
 
